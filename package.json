@@ -36,7 +36,7 @@
     "next-themes": "^0.0.14",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
-    "react-hook-form": "^7.8.3"
+    "react-hook-form": "^7.66.1"
   },
   "devDependencies": {
     "@emotion/babel-plugin": "^11.3.0",
