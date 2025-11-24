@@ -2,17 +2,19 @@ import React from "react";
 import Image from "next/image";
 import Container from "./container";
 
-// import assets image
+// Import assets image
 import port1 from "../public/img/port-1.png";
+import port2 from "../public/img/port-2.png";
+import port3 from "../public/img/port-3.png";
 
 const portfolioProjects = [
   {
     id: 1,
     title: "Website Konstruksi Dengan Desain Modern",
-    category: "E-Commerce",
+    category: "Company Profile",
     description:
-      "Platform online shop modern dengan sistem pembayaran terintegrasi dan dashboard admin lengkap",
-    image: `${port1}`,
+      "Website perusahaan konstruksi dengan desain modern dan animasi interaktif untuk meningkatkan brand awareness",
+    image: port1,
     tags: ["ReactJs", "Node.js", "Tailwind", "Gsap"],
     client: "PT Radian Aspal Beton",
     year: "2025",
@@ -20,23 +22,23 @@ const portfolioProjects = [
   },
   {
     id: 2,
-    title: "Company Profile Manufacturing",
+    title: "Website Booking Billiard Dengan Katalog Produk Interaktif",
     category: "Company Profile",
     description:
       "Website perusahaan manufaktur dengan katalog produk interaktif dan form inquiry otomatis",
-    image: "/img/portfolio/project2.jpg",
+    image: port2,
     tags: ["React", "TypeScript", "Node.js"],
-    client: "PT Maju Jaya",
+    client: "eightpool billiard medan",
     year: "2024",
     link: "#",
   },
   {
     id: 3,
-    title: "Restaurant Management System",
+    title: "Website Caffe Dengan Desain Eye-Catching",
     category: "Web Application",
     description:
       "Sistem manajemen restoran lengkap dengan POS, inventory, dan online reservation",
-    image: "/img/portfolio/project3.jpg",
+    image: port3,
     tags: ["Next.js", "PostgreSQL", "Tailwind"],
     client: "Restoran Sedap",
     year: "2023",
@@ -88,7 +90,7 @@ export default function Portfolio() {
           Portfolio
         </div>
         <h2 className="max-w-2xl mt-3 text-3xl font-bold leading-snug tracking-tight text-gray-800 lg:leading-tight lg:text-4xl dark:text-white">
-          Project yang Telah Kami Kerjakan
+          Project yang Telah Kami Selesaikan
         </h2>
         <p className="max-w-2xl py-4 text-lg leading-normal text-gray-500 lg:text-xl xl:text-xl dark:text-gray-300">
           Lebih dari 50+ project website telah kami selesaikan dengan tingkat
@@ -104,15 +106,31 @@ export default function Portfolio() {
             className="group relative overflow-hidden rounded-2xl bg-white shadow-lg transition-all duration-300 hover:shadow-2xl dark:bg-trueGray-800"
           >
             <div className="relative h-64 w-full overflow-hidden bg-gray-100 dark:bg-trueGray-700">
-              <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100 z-10" />
 
-              <div className="flex h-full w-full items-center justify-center bg-gradient-to-br from-indigo-500 to-purple-600">
-                <span className="text-6xl font-bold text-white opacity-20">
-                  {project.id}
-                </span>
-              </div>
-
-              <div className="absolute right-4 top-4">
+              {project.image && typeof project.image === "string" ? (
+                <img
+                  src={project.image}
+                  alt={project.title}
+                  className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-110"
+                />
+              ) : project.image ? (
+                <Image
+                  src={project.image}
+                  alt={project.title}
+                  layout="fill"
+                  objectFit="cover"
+                  className="transition-transform duration-300 group-hover:scale-110"
+                  placeholder="blur"
+                />
+              ) : (
+                <div className="flex h-full w-full items-center justify-center bg-gradient-to-br from-indigo-500 to-purple-600">
+                  <span className="text-6xl font-bold text-white opacity-20">
+                    {project.id}
+                  </span>
+                </div>
+              )}
+              <div className="absolute right-4 top-4 z-20">
                 <span className="rounded-full bg-white/90 px-3 py-1 text-xs font-semibold text-indigo-600 backdrop-blur-sm dark:bg-trueGray-800/90 dark:text-indigo-400">
                   {project.category}
                 </span>
@@ -160,28 +178,36 @@ export default function Portfolio() {
                 ))}
               </div>
 
-              <a
-                href={project.link}
-                className="inline-flex items-center gap-2 text-sm font-semibold text-indigo-600 transition-all hover:gap-3 dark:text-indigo-400"
-              >
-                Lihat Project
-                <svg
-                  className="h-4 w-4"
-                  fill="none"
-                  stroke="currentColor"
-                  viewBox="0 0 24 24"
+              {project.link && project.link !== "#" ? (
+                <a
+                  href={project.link}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 text-sm font-semibold text-indigo-600 transition-all hover:gap-3 dark:text-indigo-400"
                 >
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth={2}
-                    d="M17 8l4 4m0 0l-4 4m4-4H3"
-                  />
-                </svg>
-              </a>
+                  Lihat Project
+                  <svg
+                    className="h-4 w-4"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      strokeWidth={2}
+                      d="M17 8l4 4m0 0l-4 4m4-4H3"
+                    />
+                  </svg>
+                </a>
+              ) : (
+                <span className="inline-flex items-center gap-2 text-sm font-semibold text-gray-400 dark:text-gray-600">
+                  Coming Soon
+                </span>
+              )}
             </div>
 
-            <div className="absolute inset-0 rounded-2xl border-2 border-transparent transition-colors group-hover:border-indigo-500" />
+            <div className="absolute inset-0 rounded-2xl border-2 border-transparent transition-colors group-hover:border-indigo-500 pointer-events-none" />
           </div>
         ))}
       </div>
