@@ -13,7 +13,7 @@ export default function Navbar() {
           {({ open }) => (
             <>
               <div className="flex flex-wrap items-center justify-between w-full lg:w-auto">
-                <Link href="#!">
+                <Link href="#!" legacyBehavior>
                   <a className="flex items-center space-x-2 text-2xl font-medium text-indigo-500 dark:text-gray-100">
                     <span>
                       <img
@@ -56,13 +56,13 @@ export default function Navbar() {
                 <Disclosure.Panel className="flex flex-wrap w-full my-5 lg:hidden">
                   <>
                     {navigation.map((item, index) => (
-                      <Link key={index} href="#!">
+                      <Link key={index} href="#!" legacyBehavior>
                         <a className="w-full px-4 py-2 -ml-4 text-gray-500 rounded-md dark:text-gray-300 hover:text-indigo-500 focus:text-indigo-500 focus:bg-indigo-100 focus:outline-none dark:focus:bg-trueGray-700">
                           {item}
                         </a>
                       </Link>
                     ))}
-                    <Link href="#!">
+                    <Link href="#!" legacyBehavior>
                       <a className="w-full px-6 py-2 mt-3 text-center text-white bg-indigo-600 rounded-md lg:ml-5">
                         kontak kami!
                       </a>
@@ -79,7 +79,7 @@ export default function Navbar() {
           <ul className="items-center justify-end flex-1 pt-6 list-none lg:pt-0 lg:flex">
             {navigation.map((menu, index) => (
               <li className="mr-3 nav__item" key={index}>
-                <Link href="#!">
+                <Link href="#!" legacyBehavior>
                   <a className="inline-block px-4 py-2 text-lg font-normal no-underline text-gray-500 rounded-md dark:text-gray-300 hover:text-indigo-500 focus:text-indigo-500 focus:bg-indigo-100 focus:outline-none dark:focus:bg-trueGray-700">
                     {menu}
                   </a>
@@ -90,7 +90,7 @@ export default function Navbar() {
         </div>
 
         <div className="hidden mr-3 space-x-3 lg:flex nav__item">
-          <Link href="#!">
+          <Link href="#!" legacyBehavior>
             <a className="px-6 py-2 text-white bg-indigo-600 rounded-md md:ml-5">
               Kontak Kami!
             </a>

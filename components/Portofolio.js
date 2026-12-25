@@ -118,10 +118,11 @@ export default function Portfolio() {
                 <Image
                   src={project.image}
                   alt={project.title}
-                  layout="fill"
-                  objectFit="cover"
+                  style={{ objectFit: "cover" }}
                   className="transition-transform duration-300 group-hover:scale-110"
                   placeholder="blur"
+                  width={40}
+                  height={40}
                 />
               ) : (
                 <div className="flex h-full w-full items-center justify-center bg-gradient-to-br from-indigo-500 to-purple-600">
